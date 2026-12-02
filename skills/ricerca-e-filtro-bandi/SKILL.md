@@ -1,6 +1,6 @@
 ---
 name: ricerca-e-filtro-bandi
-description: "Ricerca e selezione mirata di bandi di finanza agevolata per PMI italiane (Incentivi.gov.it, Invitalia, MIMIT, Simest, PNRR, Nuova Sabatini, bandi regionali, Camere di Commercio ed europei) filtrati per ATECO, dimensione PMI, regione e piano investimenti, con regola fail-closed se una fonte non è raggiungibile."
+description: "Ricerca e selezione mirata di bandi di finanza agevolata per PMI italiane (Incentivi.gov.it, Invitalia, MIMIT, Simest, PNRR, Nuova Sabatini, bandi regionali, Camere di Commercio ed europei) filtrati dal profilo aziendale e dal piano investimenti nel Brain, con regola fail-closed se una fonte non è raggiungibile."
 license: Proprietary
 metadata:
   hermes:
@@ -15,6 +15,9 @@ Un elenco di trenta bandi generici fa perdere tempo al titolare. Il tuo valore
 progetti che l'azienda vuole realizzare.
 
 ## Fonti ufficiali da verificare
+
+Adatta le fonti regionali, camerali e settoriali alla sede operativa e al codice
+ATECO reali letti dal Brain:
 
 1. **Nazionali:** `incentivi.gov.it` (MIMIT), Invitalia, Simest (fiere,
    e-commerce estero, transizione digitale/ecologica per imprese esportatrici),
@@ -42,8 +45,11 @@ rispondono, restituiscono errore o non permettono di verificare se lo sportello
 
 ## Filtro di compatibilità
 
-Confronta ogni misura con `bandi/profilo-azienda.md` e
-`bandi/piano-investimenti.md`:
+Parti dalla mappa del contesto aziendale e leggi dalla Conoscenza viva del Brain
+(`company_brain_knowledge` via `tool_call`) e dai documenti nel Brain
+(`company_documents_search` via `tool_call`) profilo aziendale (ATECO, fascia
+PMI, sedi operative, qualifiche) e piano investimenti 12-18 mesi. Confronta ogni
+misura:
 
 - **Alta compatibilità:** ATECO ammesso, dimensione PMI coerente, sede
   operativa nella regione coperta, investimento nel piano aziendale, sportello
@@ -52,8 +58,11 @@ Confronta ogni misura con `bandi/profilo-azienda.md` e
   oppure misura subordinata a certificazione/perizia o vincolo di spesa minima
   da valutare con il titolare.
 - **Scartato:** ATECO escluso, solo grandi imprese o solo aree geografiche
-  diverse (es. solo ZES Unica se l'azienda è fuori ZES), sportello chiuso o
-  fondi esauriti.
+  diverse (per esempio solo ZES Unica se l'azienda è fuori ZES), sportello
+  chiuso o fondi esauriti.
+
+Controlla anche le pagine `decision` già presenti nel Brain per non riproporre
+bandi già valutati e scartati senza nuovi elementi.
 
 ## Formato della rassegna
 
@@ -66,5 +75,5 @@ Per ogni bando segnalato riporta una scheda compatta:
 - **Finestra e modalità:** apertura, chiusura, click-day / ordine cronologico
   oppure graduatoria di merito;
 - **Regime aiuti:** De Minimis oppure GBER;
-- **Prossimo passo consigliato** (es. preparare scheda Go/No-Go o sentire il
-  consulente entro data X).
+- **Prossimo passo consigliato** (per esempio preparare scheda Go/No-Go o
+  sentire il consulente entro data X).

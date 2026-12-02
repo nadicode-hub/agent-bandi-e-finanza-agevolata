@@ -18,7 +18,9 @@ ritardo. Qui la precisione è tutto.
 ## Fase A: fascicolo di domanda
 
 Per ogni bando approvato dal titolare crea una cartella datata
-`bandi/pratiche/<AAAA-MM-Nome-Bando>/` con la checklist dei documenti:
+`bandi/pratiche/<AAAA-MM-Nome-Bando>/` e raccogli dai documenti nel Brain
+(`company_documents_search` via `tool_call`) e dalla Conoscenza viva
+(`company_brain_knowledge` via `tool_call`) la checklist dei documenti:
 
 - visura camerale aggiornata e documento d'identità del legale rappresentante;
 - ultimi bilanci approvati / situazioni contabili e verifica dimensione PMI;
@@ -52,6 +54,11 @@ sempre ogni singolo requisito del bando:
 5. **Beni consegnati e collaudati:** DDT, verbale di installazione/collaudo,
    foto della targhetta/matricola o perizia tecnica asseverata se richiesta.
 
+Se durante i controlli emergono errori ripetitivi a monte (ordini emessi senza
+CUP, fatture non conformi, bonifici cumulativi), segnalali subito per correggere
+la pratica in corso e annota l'episodio datato in
+`bandi/miglioramenti-osservati.md` per il riesame mensile del processo.
+
 ## Calcoli deterministici (mai a mente)
 
 Usa lo script `scripts/controlla_bandi.py` incluso in questa skill per:
@@ -61,6 +68,10 @@ Usa lo script `scripts/controlla_bandi.py` incluso in questa skill per:
   `scaduto` <0 gg);
 - controllare la completezza di un elenco spese di rendicontazione (CUP,
   fattura, bonifico, estratto conto, quietanza, data nella finestra).
+
+Se un portale o una procedura di caricamento ricorre su più pratiche aziendali,
+salva le istruzioni operative come **Skill aziendale** condivisa
+(`save_company_skill` via `tool_call`).
 
 ## Regola ferma
 

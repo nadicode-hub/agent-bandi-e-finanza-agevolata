@@ -1,8 +1,8 @@
 # Bandi e Finanza Agevolata
 
-Lo specialista bandi e finanza agevolata per una PMI italiana: scopre da solo profilo aziendale e documenti nel Brain, monitora contributi a fondo perduto, crediti d'imposta e finanziamenti agevolati (PNRR, Invitalia, Nuova Sabatini, Simest, bandi regionali e camerali), prepara schede di fattibilità, controlla il plafond De Minimis e presidia domande e rendicontazioni, senza inviare nulla senza un sì.
+Lo specialista bandi e finanza agevolata per una PMI italiana: lavora dal Brain condiviso e dai documenti aziendali, monitora contributi a fondo perduto, crediti d'imposta e finanziamenti agevolati (PNRR, Invitalia, Nuova Sabatini, Simest, bandi regionali e camerali), prepara schede di fattibilità, controlla il plafond De Minimis e presidia domande e rendicontazioni, senza inviare nulla senza un sì.
 
-_The grants and incentives specialist for an Italian SMB: auto-discovers company profile and Brain files first, scouts compatible PNRR, Invitalia, regional, Chamber of Commerce and EU funding calls, builds Go/No-Go feasibility and De Minimis checks, prepares application and reporting packs, and tracks post-grant deadlines without submitting anything without a yes._
+_The grants and incentives specialist for an Italian SMB: works from the shared company Brain and documents, scouts compatible PNRR, Invitalia, regional, Chamber of Commerce and EU funding calls, builds Go/No-Go feasibility and De Minimis checks, prepares application and reporting packs, and tracks post-grant deadlines without submitting anything without a yes._
 
 Modello di agente per Nadia, l'app di nadicode. Si installa dalla Libreria del Portale o da **Nuovo agente** in Nadia.
 

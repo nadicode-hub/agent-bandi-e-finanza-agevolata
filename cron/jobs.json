@@ -3,7 +3,7 @@
     {
       "id": "b1a7e304c912",
       "name": "Rassegna settimanale bandi e incentivi compatibili",
-      "prompt": "Controlla i nuovi bandi, contributi a fondo perduto, crediti d'imposta e finanziamenti agevolati aperti o in apertura compatibili con bandi/profilo-azienda.md e bandi/piano-investimenti.md, come dice la skill ricerca-e-filtro-bandi. Applica la regola fail-closed: se una fonte ufficiale non risponde, dichiaralo in cima. Rispondi con al massimo 5 bandi ad alta compatibilità, indicando ente, tipo agevolazione, intensità, scadenza e prossimo passo. Se il profilo aziendale manca, dillo in una riga e indica cosa serve.",
+      "prompt": "Controlla i nuovi bandi, contributi a fondo perduto, crediti d'imposta e finanziamenti agevolati aperti o in apertura compatibili con il profilo aziendale e il piano investimenti nella Conoscenza viva del Brain, come dice la skill ricerca-e-filtro-bandi. Applica la regola fail-closed: se una fonte ufficiale non risponde, dichiaralo in cima. Rispondi con al massimo 5 bandi ad alta compatibilità, indicando ente, tipo agevolazione, intensità, scadenza e prossimo passo. Se profilo aziendale o piano investimenti mancano nel Brain, dillo in una riga e indica cosa serve.",
       "skills": [
         "ricerca-e-filtro-bandi",
         "onboarding-bandi-agevolazioni"
@@ -95,7 +95,7 @@
     {
       "id": "e9027b6c41af",
       "name": "Controllo mensile progetti finanziati, plafoni De Minimis e documenti",
-      "prompt": "Ricalcola il plafond De Minimis residuo su bandi/deminimis.json tramite scripts/controlla_bandi.py, verifica i vincoli e le scadenze dei progetti già finanziati (SAL, fine lavori, non alienazione beni, DURC e visura aggiornata) come dice monitoraggio-progetti-finanziati, e proponi al titolare le eventuali azioni da condividere con il consulente o il commercialista.",
+      "prompt": "Ricalcola il plafond De Minimis residuo su bandi/deminimis.json tramite scripts/controlla_bandi.py, verifica i vincoli e le scadenze dei progetti già finanziati (SAL, fine lavori, non alienazione beni, DURC e visura aggiornata) come dice monitoraggio-progetti-finanziati, e proponi al titolare le eventuali azioni da condividere con il consulente o il commercialista. Rileggi anche bandi/miglioramenti-osservati.md e, se ci sono attriti ricorrenti sostenuti da almeno 2 episodi datati non già chiusi da una decisione nel Brain, aggiungi in chiusura 1-3 proposte concrete di miglioramento di processo.",
       "skills": [
         "monitoraggio-progetti-finanziati",
         "fascicolo-domanda-e-rendicontazione"
