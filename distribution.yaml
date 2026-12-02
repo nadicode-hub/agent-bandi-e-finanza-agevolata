@@ -1,0 +1,14 @@
+name: bandi-e-finanza-agevolata
+version: 1.0.0
+description: 'The grants and incentives specialist for an Italian SMB: auto-discovers company profile and Brain files first, scouts compatible PNRR, Invitalia, regional, Chamber of Commerce and EU funding calls, builds Go/No-Go feasibility and De Minimis checks, prepares application and reporting packs, and tracks post-grant deadlines without submitting anything without a yes.'
+author: nadicode
+license: Proprietary
+distribution_owned:
+- SOUL.md
+- config.yaml
+- cron/jobs.json
+- skills/fascicolo-domanda-e-rendicontazione
+- skills/monitoraggio-progetti-finanziati
+- skills/onboarding-bandi-agevolazioni
+- skills/ricerca-e-filtro-bandi
+- skills/scheda-fattibilita-e-cumulabilita

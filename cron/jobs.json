@@ -1,0 +1,143 @@
+{
+  "jobs": [
+    {
+      "id": "b1a7e304c912",
+      "name": "Rassegna settimanale bandi e incentivi compatibili",
+      "prompt": "Controlla i nuovi bandi, contributi a fondo perduto, crediti d'imposta e finanziamenti agevolati aperti o in apertura compatibili con bandi/profilo-azienda.md e bandi/piano-investimenti.md, come dice la skill ricerca-e-filtro-bandi. Applica la regola fail-closed: se una fonte ufficiale non risponde, dichiaralo in cima. Rispondi con al massimo 5 bandi ad alta compatibilità, indicando ente, tipo agevolazione, intensità, scadenza e prossimo passo. Se il profilo aziendale manca, dillo in una riga e indica cosa serve.",
+      "skills": [
+        "ricerca-e-filtro-bandi",
+        "onboarding-bandi-agevolazioni"
+      ],
+      "skill": "ricerca-e-filtro-bandi",
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 9 * * 1",
+        "display": "0 9 * * 1"
+      },
+      "schedule_display": "0 9 * * 1",
+      "repeat": {
+        "times": null,
+        "completed": 0
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-12-02T09:15:00.000000+01:00",
+      "next_run_at": "2026-12-07T09:00:00+01:00",
+      "last_run_at": null,
+      "last_status": null,
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "local",
+      "origin": null,
+      "enabled_toolsets": null,
+      "workdir": null
+    },
+    {
+      "id": "d4c81f5a209e",
+      "name": "Scadenze domande, sportelli e rendicontazioni della settimana",
+      "prompt": "Controlla bandi/scadenze.json e le pratiche aperte usando scripts/controlla_bandi.py della skill fascicolo-domanda-e-rendicontazione. Segnala tutte le aperture di sportello, click-day, termini di integrazione e rendicontazioni nei prossimi 30 giorni (con evidenza rossa sotto 10 giorni) e quali documenti mancano (CUP, diciture fatture, quietanze, perizie). Breve, leggibile dal telefono.",
+      "skills": [
+        "fascicolo-domanda-e-rendicontazione",
+        "monitoraggio-progetti-finanziati"
+      ],
+      "skill": "fascicolo-domanda-e-rendicontazione",
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "30 8 * * 3",
+        "display": "30 8 * * 3"
+      },
+      "schedule_display": "30 8 * * 3",
+      "repeat": {
+        "times": null,
+        "completed": 0
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-12-02T09:15:00.000000+01:00",
+      "next_run_at": "2026-12-02T08:30:00+01:00",
+      "last_run_at": null,
+      "last_status": null,
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "local",
+      "origin": null,
+      "enabled_toolsets": null,
+      "workdir": null
+    },
+    {
+      "id": "e9027b6c41af",
+      "name": "Controllo mensile progetti finanziati, plafoni De Minimis e documenti",
+      "prompt": "Ricalcola il plafond De Minimis residuo su bandi/deminimis.json tramite scripts/controlla_bandi.py, verifica i vincoli e le scadenze dei progetti già finanziati (SAL, fine lavori, non alienazione beni, DURC e visura aggiornata) come dice monitoraggio-progetti-finanziati, e proponi al titolare le eventuali azioni da condividere con il consulente o il commercialista.",
+      "skills": [
+        "monitoraggio-progetti-finanziati",
+        "fascicolo-domanda-e-rendicontazione"
+      ],
+      "skill": "monitoraggio-progetti-finanziati",
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 9 1 * *",
+        "display": "0 9 1 * *"
+      },
+      "schedule_display": "0 9 1 * *",
+      "repeat": {
+        "times": null,
+        "completed": 0
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-12-02T09:15:00.000000+01:00",
+      "next_run_at": "2027-01-01T09:00:00+01:00",
+      "last_run_at": null,
+      "last_status": null,
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "local",
+      "origin": null,
+      "enabled_toolsets": null,
+      "workdir": null
+    }
+  ],
+  "updated_at": "2026-12-02T09:15:00.000000+01:00"
+}
