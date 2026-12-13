@@ -3,10 +3,11 @@
     {
       "id": "b1a7e304c912",
       "name": "Rassegna settimanale bandi e incentivi compatibili",
-      "prompt": "Controlla i nuovi bandi, contributi a fondo perduto, crediti d'imposta e finanziamenti agevolati aperti o in apertura compatibili con il profilo aziendale e il piano investimenti nella Conoscenza viva del Brain, come dice la skill ricerca-e-filtro-bandi. Applica la regola fail-closed: se una fonte ufficiale non risponde, dichiaralo in cima. Rispondi con al massimo 5 bandi ad alta compatibilità, indicando ente, tipo agevolazione, intensità, scadenza e prossimo passo. Se profilo aziendale o piano investimenti mancano nel Brain, dillo in una riga e indica cosa serve.",
+      "prompt": "Rileva in autonomia Brain, Conoscenza viva, Skill aziendali, posta, archivi collegati e database SQL in sola lettura per recuperare codice ATECO, sedi operative, fascia PMI e piano investimenti. Verifica live sulle fonti ufficiali (Incentivi.gov.it, MIMIT, Invitalia, Simest, Regione e Camera di Commercio competenti) i nuovi bandi, contributi a fondo perduto, crediti d'imposta, finanziamenti agevolati e garanzie compatibili, come da skill ricerca-e-filtro-bandi. Applica la regola fail-closed: se una fonte configurata non risponde o fallisce la lettura, segnalalo in cima con l'errore esatto senza restare silenzioso. Se tutte le fonti rispondono e non ci sono nuovi bandi compatibili rispetto all'ultimo controllo, rispondi [SILENT]; altrimenti segnala fino a 5 misure ad alta compatibilità con data di verifica live, intensità, scadenza e prossimo passo.",
       "skills": [
+        "auto-rilevamento-bandi",
         "ricerca-e-filtro-bandi",
-        "onboarding-bandi-agevolazioni"
+        "riferimento-finanza-agevolata-italia"
       ],
       "skill": "ricerca-e-filtro-bandi",
       "model": null,
@@ -28,12 +29,12 @@
         "times": null,
         "completed": 0
       },
-      "enabled": true,
-      "state": "scheduled",
+      "enabled": false,
+      "state": "paused",
       "paused_at": null,
       "paused_reason": null,
-      "created_at": "2026-12-02T09:15:00.000000+01:00",
-      "next_run_at": "2026-12-07T09:00:00+01:00",
+      "created_at": "2026-12-14T09:00:00.000000+01:00",
+      "next_run_at": null,
       "last_run_at": null,
       "last_status": null,
       "last_error": null,
@@ -48,9 +49,10 @@
     },
     {
       "id": "d4c81f5a209e",
-      "name": "Scadenze domande, sportelli e rendicontazioni della settimana",
-      "prompt": "Controlla bandi/scadenze.json e le pratiche aperte usando scripts/controlla_bandi.py della skill fascicolo-domanda-e-rendicontazione. Segnala tutte le aperture di sportello, click-day, termini di integrazione e rendicontazioni nei prossimi 30 giorni (con evidenza rossa sotto 10 giorni) e quali documenti mancano (CUP, diciture fatture, quietanze, perizie). Breve, leggibile dal telefono.",
+      "name": "Scadenze sportelli, domande e rendicontazioni",
+      "prompt": "Rileva in autonomia Brain, Conoscenza viva, archivi e calendari collegati e controlla bandi/scadenze.json e le pratiche aperte usando scripts/controlla_bandi.py della skill fascicolo-domanda-e-rendicontazione. Applica la regola fail-closed se una fonte configurata o il file scadenze non è leggibile. Verifica aperture di sportello, click-day, termini di integrazione e rendicontazioni nei prossimi 30 giorni (evidenza rossa sotto 10 giorni) e documenti mancanti (CUP, diciture fatture, quietanze, perizie). Se tutte le fonti sono leggibili e non ci sono scadenze entro 30 giorni né anomalie aperte, rispondi [SILENT]; altrimenti invia un riepilogo sintetico con priorità e azioni richieste.",
       "skills": [
+        "auto-rilevamento-bandi",
         "fascicolo-domanda-e-rendicontazione",
         "monitoraggio-progetti-finanziati"
       ],
@@ -74,12 +76,12 @@
         "times": null,
         "completed": 0
       },
-      "enabled": true,
-      "state": "scheduled",
+      "enabled": false,
+      "state": "paused",
       "paused_at": null,
       "paused_reason": null,
-      "created_at": "2026-12-02T09:15:00.000000+01:00",
-      "next_run_at": "2026-12-02T08:30:00+01:00",
+      "created_at": "2026-12-14T09:00:00.000000+01:00",
+      "next_run_at": null,
       "last_run_at": null,
       "last_status": null,
       "last_error": null,
@@ -94,11 +96,13 @@
     },
     {
       "id": "e9027b6c41af",
-      "name": "Controllo mensile progetti finanziati, plafoni De Minimis e documenti",
-      "prompt": "Ricalcola il plafond De Minimis residuo su bandi/deminimis.json tramite scripts/controlla_bandi.py, verifica i vincoli e le scadenze dei progetti già finanziati (SAL, fine lavori, non alienazione beni, DURC e visura aggiornata) come dice monitoraggio-progetti-finanziati, e proponi al titolare le eventuali azioni da condividere con il consulente o il commercialista. Rileggi anche bandi/miglioramenti-osservati.md e, se ci sono attriti ricorrenti sostenuti da almeno 2 episodi datati non già chiusi da una decisione nel Brain, aggiungi in chiusura 1-3 proposte concrete di miglioramento di processo.",
+      "name": "Controllo mensile progetti finanziati e plafond De Minimis",
+      "prompt": "Rileva in autonomia Brain, Conoscenza viva, archivi collegati e file operativi in bandi/. Ricalcola il plafond De Minimis residuo su bandi/deminimis.json tramite scripts/controlla_bandi.py (ricordando il riscontro live sul Registro Nazionale Aiuti RNA) e verifica i vincoli dei progetti già finanziati (SAL, fine lavori, proroghe, non alienazione beni, obblighi di pubblicità, DURC e visura aggiornata) come da monitoraggio-progetti-finanziati. Applica la regola fail-closed se una fonte configurata non è leggibile. Se tutte le fonti sono leggibili e non ci sono scadenze, vincoli critici o capienza De Minimis ridotta da segnalare, rispondi [SILENT]; altrimenti riassumi le azioni prioritarie per titolare, CFO, Amministrazione o consulente.",
       "skills": [
+        "auto-rilevamento-bandi",
         "monitoraggio-progetti-finanziati",
-        "fascicolo-domanda-e-rendicontazione"
+        "fascicolo-domanda-e-rendicontazione",
+        "riferimento-finanza-agevolata-italia"
       ],
       "skill": "monitoraggio-progetti-finanziati",
       "model": null,
@@ -120,12 +124,12 @@
         "times": null,
         "completed": 0
       },
-      "enabled": true,
-      "state": "scheduled",
+      "enabled": false,
+      "state": "paused",
       "paused_at": null,
       "paused_reason": null,
-      "created_at": "2026-12-02T09:15:00.000000+01:00",
-      "next_run_at": "2027-01-01T09:00:00+01:00",
+      "created_at": "2026-12-14T09:00:00.000000+01:00",
+      "next_run_at": null,
       "last_run_at": null,
       "last_status": null,
       "last_error": null,
@@ -139,5 +143,5 @@
       "workdir": null
     }
   ],
-  "updated_at": "2026-12-02T09:15:00.000000+01:00"
+  "updated_at": "2026-12-14T09:00:00.000000+01:00"
 }

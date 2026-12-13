@@ -1,14 +1,15 @@
 name: bandi-e-finanza-agevolata
-version: "1.3.0"
-description: 'The grants and incentives specialist for an Italian SMB: works from the shared company Brain and documents, scouts compatible PNRR, Invitalia, regional, Chamber of Commerce and EU funding calls, builds Go/No-Go feasibility and De Minimis checks, prepares application and reporting packs, and tracks post-grant deadlines without submitting anything without a yes.'
+version: "2.0.0"
+description: 'Grants and subsidized finance specialist for an Italian SME: zero-ceremony Brain, Living Knowledge, SQL database and connected-app auto-discovery, live-verified scouting of national, regional, Chamber of Commerce and EU incentives, Go/No-Go feasibility and GBER/De Minimis/RNA/DNSH checks, anti-revocation CUP reporting packs, and post-grant monitoring without submitting anything without approval.'
 author: nadicode
 license: Proprietary
 distribution_owned:
 - SOUL.md
 - config.yaml
 - cron/jobs.json
+- skills/auto-rilevamento-bandi
 - skills/fascicolo-domanda-e-rendicontazione
 - skills/monitoraggio-progetti-finanziati
-- skills/onboarding-bandi-agevolazioni
 - skills/ricerca-e-filtro-bandi
+- skills/riferimento-finanza-agevolata-italia
 - skills/scheda-fattibilita-e-cumulabilita
